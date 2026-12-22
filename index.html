@@ -1,68 +1,174 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel = "stylesheet" href = "style.css">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="weather">
+    <main class="dashboard">
 
-        <!-- Navbar -->
-        <div class="head">
-            <div class="navbar">
-
-                <div class="logo">
-                    <img id="icon"
-                         src="https://www.svgrepo.com/show/538776/cloudy-day.svg"
-                         alt="Weather icon">
-
-                    <h2>Weather App</h2>
-                </div>
-
-                <div class="search-box">
-                    <input type="text"id = "cityInput" placeholder="Search city...">
-                    <button type="button"id = "searchBtn">Search</button>
-                </div>
-
-                <a href="#about">About</a>
-
-            </div>
-        </div>
-
-        <!-- Weather Card -->
-        <div class="weather-card">
-
-            <h2 class="city">Bhopal</h2>
-            <p class="date">Monday, 21 December</p>
-
-            <div class="weather-info">
-                <img src="https://www.svgrepo.com/show/538776/cloudy-day.svg"
-                     alt="Weather">
-
-                <h1>28°C</h1>
-                <p>Partly Cloudy</p>
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">☁</div>
+                <h2>Weather<span>ly</span></h2>
             </div>
 
-            <div class="weather-details">
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="cityInput" placeholder="Search for a city...">
+                <button id="searchBtn">Search</button>
+            </div>
 
+            <div class="profile">
+                <span>°C</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">WEATHER OVERVIEW</p>
+                <h1>Good morning!</h1>
+                <p class="subtext">Here's what's happening with the weather today.</p>
+            </div>
+            <p class="today-date" id="date">Monday, December 21</p>
+        </section>
+
+        <section class="main-grid">
+
+            <div class="current-weather card">
+                <div class="card-top">
+                    <div>
+                        <p class="muted">CURRENT WEATHER</p>
+                        <h2 id="cityName">Bhopal, India</h2>
+                    </div>
+                    <span class="location-tag">⌖ Current location</span>
+                </div>
+
+                <div class="temperature-area">
+                    <div>
+                        <h1 id="temperature">28°</h1>
+                        <p id="condition">Partly Cloudy</p>
+                        <p class="feels-like">Feels like <strong>30°C</strong></p>
+                    </div>
+                    <div class="weather-illustration">🌤️</div>
+                </div>
+
+                <div class="weather-bottom">
+                    <div>
+                        <span>🌡️</span>
+                        <p>High / Low</p>
+                        <strong>31° / 22°</strong>
+                    </div>
+                    <div>
+                        <span>🌅</span>
+                        <p>Sunrise</p>
+                        <strong>06:45 AM</strong>
+                    </div>
+                    <div>
+                        <span>🌇</span>
+                        <p>Sunset</p>
+                        <strong>05:40 PM</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlights card">
+                <div class="section-heading">
+                    <div>
+                        <p class="muted">WEATHER DETAILS</p>
+                        <h2>Today's Highlights</h2>
+                    </div>
+                    <span class="live-label">● Live</span>
+                </div>
+
+                <div class="highlight-grid">
+                    <div class="highlight-item">
+                        <p>Humidity</p>
+                        <div class="highlight-value">
+                            <span>💧</span>
+                            <h2 id="humidity">65%</h2>
+                        </div>
+                        <small>Comfortable level</small>
+                    </div>
+
+                    <div class="highlight-item">
+                        <p>Wind speed</p>
+                        <div class="highlight-value">
+                            <span>💨</span>
+                            <h2 id="wind">12 <small>km/h</small></h2>
+                        </div>
+                        <small>Light breeze</small>
+                    </div>
+
+                    <div class="highlight-item">
+                        <p>Visibility</p>
+                        <div class="highlight-value">
+                            <span>👁️</span>
+                            <h2>8 <small>km</small></h2>
+                        </div>
+                        <small>Good visibility</small>
+                    </div>
+
+                    <div class="highlight-item">
+                        <p>Pressure</p>
+                        <div class="highlight-value">
+                            <span>◉</span>
+                            <h2>1012 <small>hPa</small></h2>
+                        </div>
+                        <small>Normal pressure</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="forecast card">
+            <div class="section-heading">
                 <div>
-                    <h3>65%</h3>
-                    <p>Humidity</p>
+                    <p class="muted">PLAN YOUR WEEK</p>
+                    <h2>7-Day Forecast</h2>
                 </div>
-
-                <div>
-                    <h3>12 km/h</h3>
-                    <p>Wind Speed</p>
-                </div>
-
+                <span class="forecast-note">Next 7 days</span>
             </div>
 
-        </div>
+            <div class="forecast-list">
+                <div class="forecast-day">
+                    <p>Today</p><span>🌤️</span><strong>28°</strong><small>22°</small>
+                </div>
+                <div class="forecast-day">
+                    <p>Tue</p><span>☀️</span><strong>30°</strong><small>23°</small>
+                </div>
+                <div class="forecast-day">
+                    <p>Wed</p><span>⛅</span><strong>27°</strong><small>21°</small>
+                </div>
+                <div class="forecast-day">
+                    <p>Thu</p><span>🌧️</span><strong>24°</strong><small>20°</small>
+                </div>
+                <div class="forecast-day">
+                    <p>Fri</p><span>🌦️</span><strong>25°</strong><small>19°</small>
+                </div>
+                <div class="forecast-day">
+                    <p>Sat</p><span>☀️</span><strong>29°</strong><small>22°</small>
+                </div>
+                <div class="forecast-day">
+                    <p>Sun</p><span>🌤️</span><strong>28°</strong><small>21°</small>
+                </div>
+            </div>
+        </section>
 
-    </div>
-<script src="script.js"></script>
+        <footer>
+            <p>Weatherly <span>•</span> Your daily weather companion</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
